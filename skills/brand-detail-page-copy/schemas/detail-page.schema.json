@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/toneflow/brand-detail-page-copy/detail-page.schema.json",
+  "title": "Toneflow Brand Detail Page Copy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["strategy", "modules", "warnings"],
+  "properties": {
+    "strategy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["framework", "frameworkMix", "pageGoal", "coreSellingPoints"],
+      "properties": {
+        "framework": {
+          "type": "string",
+          "enum": ["Emotional Narrative", "Product Value", "Proof & Performance", "Mixed"]
+        },
+        "frameworkMix": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["emotionalNarrative", "productValue", "proofPerformance"],
+          "properties": {
+            "emotionalNarrative": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "productValue": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "proofPerformance": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        },
+        "pageGoal": {
+          "type": "string",
+          "minLength": 1
+        },
+        "coreSellingPoints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "modules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "moduleType",
+          "editorLabel",
+          "displayTitle",
+          "displaySubtitle",
+          "displayBody",
+          "sellingPoints",
+          "cta",
+          "notes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "moduleType": {
+            "type": "string",
+            "minLength": 1
+          },
+          "editorLabel": {
+            "type": "string",
+            "minLength": 1
+          },
+          "displayTitle": {
+            "type": "string"
+          },
+          "displaySubtitle": {
+            "type": "string"
+          },
+          "displayBody": {
+            "type": "string"
+          },
+          "sellingPoints": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cta": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
